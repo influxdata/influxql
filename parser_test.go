@@ -1992,6 +1992,27 @@ func TestParser_ParseStatement(t *testing.T) {
 			},
 		},
 
+		{
+			s: `SHOW MEASUREMENTS ON "my-db"`,
+			stmt: &influxql.ShowMeasurementsStatement{
+				Database: "my-db",
+			},
+		},
+		{
+			s: `SHOW MEASUREMENTS ON "my-db"."select"`,
+			stmt: &influxql.ShowMeasurementsStatement{
+				Database:        "my-db",
+				RetentionPolicy: "select",
+			},
+		},
+		{
+			s: `SHOW MEASUREMENTS ON *."my-rp"`,
+			stmt: &influxql.ShowMeasurementsStatement{
+				WildcardDatabase: true,
+				RetentionPolicy:  "my-rp",
+			},
+		},
+
 		// SHOW MEASUREMENTS ON *
 		{
 			s: `SHOW MEASUREMENTS ON *`,
